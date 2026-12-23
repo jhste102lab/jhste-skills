@@ -7,7 +7,7 @@ description: Implement clear, in-scope production code changes while preserving 
 
 ## Goal
 
-Deliver the requested production behavior with the smallest clear change that fits the repository.
+Deliver the requested outcome completely, with a clear change that fits the repository. Match the depth of the work to the request: keep fixes focused, and do not settle for minimal tweaks when the user asks for a bold or high-quality result.
 
 ## Define the contract
 
