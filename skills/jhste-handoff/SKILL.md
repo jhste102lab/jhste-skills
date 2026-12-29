@@ -1,38 +1,27 @@
 ---
 name: jhste-handoff
-description: Create the smallest executor-neutral handoff that preserves verified state, decisions, authoritative references, ownership, risks, and one exact next action. Use when work must move to another session, agent, harness, directory, repository, or collaborator, or when shared implementation state must remain durably resumable. Do not use merely to read an existing handoff or continue implementation.
+description: Write or update a compact handoff so another session, agent, or person can continue the work. Use when work moves to another executor or the user asks for a handoff or resumable state. Do not use merely to read a handoff, continue implementation, or leave work that only waits for a later date.
 ---
 
 # JHSTE Handoff
 
-## Goal
+Write the shortest document that lets the next executor continue without rediscovering decisions or trusting stale state. Cover what applies:
 
-Create an accurate transfer artifact that lets the intended next executor continue without rediscovering material decisions, trusting stale evidence, or inventing product behavior.
+1. **Time:** when it was written, and a note to recheck branches, PRs, issues, and jobs before acting on them.
+2. **Goal and first action:** the outcome, its completion condition, and one exact next step.
+3. **State:** what was verified, with the exact command or evidence, kept apart from what is assumed or untested.
+4. **Decisions and limits:** settled choices and why, rejected or failed approaches and the conditions that applied, and user approvals and prohibitions with their scope. A handoff grants no new authority.
+5. **Sources:** links to issues, PRs, commits, and documents instead of copies. Copy only what the next executor cannot retrieve, such as requirements stated only in conversation.
+6. **Still live:** running jobs, scheduled checks, uncommitted work, and changes owned by others.
 
-## Choose the form by how the state will be used
+Check only state whose staleness could mislead; do not reread the repository.
 
-Use a **portable handoff** for a one-time transfer to another session, agent, harness, directory, repository, collaborator, or side task. Prefer one Markdown artifact outside the repository unless the user names a repository path. Read [references/portable.md](references/portable.md) for the compact form.
+## Where it goes
 
-Use a **durable handoff** only when several sessions or workers need one shared, evolving execution record, the repository already has a handoff convention, or the user explicitly requests a project-maintained handoff. Read [references/durable.md](references/durable.md) for state and update guidance.
+Use the path the user names or the repository's convention, otherwise `~/handoffs/YYYY-MM-DD-<topic>.md`. If the next executor works on another machine, use a place they can open.
 
-Do not split a handoff because the work is large or may exceed a context window. Split only when outcomes have distinct ownership, real dependencies, independent verification value, or separate integration boundaries.
+Keep one document per work item and rewrite it when the state changes; never stack an update on top of old state. Name where secrets are stored, never their values.
 
-## Keep authority and sources clear
+Writing the document does not authorize commits, pushes, or issue changes. Work that only waits for a date belongs in a tracking issue (`jhste-to-tickets`). When nobody is taking the work over, follow the repository's rule for unowned issues.
 
-A handoff request authorizes the corresponding local artifact or named repository document. It does not authorize commit, push, issue, pull-request, merge, or other external writes unless the request includes them. Preserve material approvals and denials with their source, target, and scope; a handoff does not grant or renew authority.
-
-Keep the handoff independent of model, provider, CLI, or proprietary status protocol. Record a harness, worker, workspace, branch, or commit only as a current execution fact needed for resumption.
-
-Reference specifications, ADRs, glossaries, issues, commits, diffs, and other authoritative artifacts when the next executor can retrieve them. Preserve material requirements, constraints, and completion conditions stated only in conversation, and the minimum necessary evidence from otherwise inaccessible sources, noting the access limitation. A handoff records transfer and execution state; it does not replace accessible authoritative sources.
-
-## Inspect only what keeps the transfer honest
-
-Start from the current conversation and already referenced artifacts. Inspect source state whose staleness could mislead the next executor, such as the task-owned diff, named verification, active ownership, unresolved blockers, live activity, and exact resume location. For failed attempts or restrictions that affect resumption, retain the evidence and applicable conditions; do not turn a transient failure into a permanent prohibition.
-
-Do not re-read the whole repository or ask the user to repeat discoverable information. Do not invent paths, commands, decisions, verification, or architecture. Leave reversible implementation choices to the next executor.
-
-## Completion
-
-Finish when the next executor has one clear objective, authoritative references, an honest verified state, relevant ownership and risks, and one exact first action. For durable work, ensure integration responsibility and evidence freshness remain clear without unnecessary document hierarchy.
-
-Report where the handoff was written, whether it is portable or durable, and the exact next action it preserves.
+Report the path and the first action.
