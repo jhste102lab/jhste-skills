@@ -1,70 +1,40 @@
 ---
 name: jhste-to-tickets
-description: Turn a defined plan, specification, or conversation into the smallest useful GitHub issue or issue graph with observable acceptance criteria and real dependencies. Use when the user asks to draft, split, organize, or publish established work as issues. Do not use for unresolved product behavior, root-cause investigation, local resume state, or ordinary planning.
+description: Turn defined work into the smallest useful GitHub issue or issue graph, including tracking issues that someone checks on a later date. Use when the user asks to draft, split, organize, or publish established work as issues, or to leave a dated follow-up. Do not use for unresolved product behavior, root-cause investigation, immediate transfer to another executor, or ordinary planning.
 ---
 
 # JHSTE To Tickets
 
-## Goal
+Create issues that each represent one outcome someone can own and verify.
 
-Create issue boundaries that represent coherent outcomes, ownership, and verification rather than templates, layers, or context-window size.
+Read the referenced issues, specifications, guidance, and enough code to know the current contracts and checks. Ask only about a user-owned decision that changes scope, boundaries, or real dependencies, and show it alongside the draft. Do not turn unsettled behavior or an unknown cause into implementation issues.
 
-## Resolve context autonomously
+## Boundaries
 
-Identify the repository and read referenced issues, specifications, guidance, domain context, and enough relevant code and tests to understand current contracts and validation paths. Discover repository facts directly.
+Create one issue for one independently reviewable outcome. Split only when each part delivers something useful on its own, not by layer, worker count, or size. Keep related documentation, tests, and cleanup with the outcome that needs them.
 
-Ask only for a user-owned decision that would materially change scope, issue boundaries, or real dependencies. Draft the rest of the graph with that uncertainty visible and ask alongside the draft. Do not encode unsettled behavior or an unknown root cause as implementation tickets.
+Use a parent only when one exists or when several issues share material goals, decisions, or constraints. Add a dependency only when work cannot start without it; at least one issue must be startable unless an external blocker stops everything.
 
-## Choose the smallest useful graph
+For a broad mechanical migration that cannot land as ordinary slices, read [references/wide-migrations.md](references/wide-migrations.md).
 
-Create one issue when the work is one independently reviewable outcome.
+## Content
 
-Use a parent only when one already exists or when two or more execution issues share material goal, decisions, constraints, or coordination context. Do not create a parent whose only child repeats the same outcome.
+Write in the repository's issue language, including headings. Include only sections that matter: outcome, observable acceptance criteria with how to verify them, context, and coordination (parent, blockers, shared integration). Link sources instead of copying them.
 
-When multiple issues are justified, each execution issue must have:
+## Tracking issues
 
-- one coherent result owned without hidden coordination;
-- observable acceptance criteria;
-- an honest verification path; and
-- only the context needed to execute it.
+When work only waits for a later check, write it so a new executor can finish the check from the issue alone:
 
-Do not split by database, API, UI, documentation, test layer, worker count, or expected context size when none of those pieces delivers useful behavior alone. Keep directly related documentation and regression protection with the outcome that needs them.
+- the next check date, in the repository's title format, or `[MM/DD]` first when it has none;
+- what to check that day and the exact way to check it;
+- what to do for each result;
+- when tracking ends; and
+- what must not be touched, and which decisions stay with the user.
 
-Create preparatory work only when it removes a concrete blocker for a useful outcome. Keep generic cleanup with the work that benefits from it.
+After a check, update the date and the body rather than leaving the current state only in comments. Track only what a later date can decide; finish now what can be finished now.
 
-For a broad mechanical migration that cannot land as ordinary vertical slices, read [references/wide-migrations.md](references/wide-migrations.md).
+## Labels and publishing
 
-Add a dependency only when the blocked issue cannot start until the blocker completes. Preferred order and convenience are not dependencies. Unblocked open issues form the execution frontier.
+Follow the repository's label policy or labels the user names; do not invent labels. When you create an issue you will not work on, mark it unowned if the policy has a way to do so.
 
-## Draft or publish
-
-Draft by default. Publish only when the user asks to create, post, or publish issues; that request authorizes those GitHub writes, not unrelated repository changes.
-
-Use native parent and blocked-by relationships when available. When they are unavailable, fall back automatically to explicit references in issue bodies and report the representation in the final result.
-
-Follow established label policy or labels named by the user. Do not invent a workflow label.
-
-## Issue shape
-
-Use only material sections:
-
-```markdown
-## Outcome
-
-## Acceptance criteria
-- [ ] Observable result
-- [ ] Relevant validation
-
-## Context
-
-## Coordination
-- Parent: reference, or omitted
-- Blocked by: relationship, reference, or None
-- Integration target: only when shared integration is required
-```
-
-A parent holds shared goal, success criteria, settled decisions, constraints, blockers, and out-of-scope items. Do not duplicate local handoff state or stale implementation recipes across issue bodies.
-
-## Completion
-
-Verify that every issue has a distinct outcome, every parent earns its existence, preparatory work removes a real blocker, dependencies prevent work from starting, and at least one frontier issue exists unless an external blocker prevents all work.
+Draft by default. Publish when the user asks to create, post, or leave issues; that authorizes those issue writes only. Use native parent and blocked-by relationships when available, otherwise reference them in the body and say so.

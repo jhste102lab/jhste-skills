@@ -10,7 +10,7 @@ The JHSTE workflow set is independently maintained, but parts of the workflow st
 - `jhste-to-spec`: conversation and codebase synthesis, behavioral test seams, adaptive specification sections, and avoiding stale implementation recipes;
 - `jhste-diagnosing-bugs`: feedback-loop construction, symptom-specific signals, falsifiable hypotheses, targeted instrumentation, regression verification, cleanup, and credential redaction before surfaced diagnostic evidence;
 - `jhste-to-tickets`: tracer-bullet slices, blocking edges, bounded preparatory work, expand-migrate-contract sequencing, and explicit integration for batches that cannot stay independently green;
-- `jhste-handoff`: portable conversation compaction, references instead of duplicated artifact contents, next-session focus, suggested next skills, and sensitive-information redaction;
+- `jhste-handoff`: portable conversation compaction, references instead of duplicated artifact contents, a dated document whose claims are rechecked before use, and sensitive-information redaction;
 - `jhste-coding`: module/interface/seam reasoning, caller-visible contracts, avoiding shallow pass-through abstractions, and conflict resolution guided by repository history and the intent of both sides rather than conflict text alone;
 - `jhste-prototype`: disposable runnable evidence for one design question, separate logic and UI exploration modes, visible state, in-memory or stubbed side effects by default, structurally distinct UI variants, non-developer-facing shareable logic experiments, and preserving the question and verdict separately from production implementation.
 
@@ -28,6 +28,8 @@ The 2026-10-07 review covered 68 upstream commits since the previous baseline. J
 JHSTE did not adopt upstream `implement-spec`, `pr`, or `retro` as new package skills, fixed TDD/full-suite/reviewer sequences, context-window-based ticket sizing, or skill-level controls for subagent recursion. Those either duplicate existing JHSTE contracts or belong to the active harness. The current handoff flow already covered the material upstream behavior: portable handoffs prefer an artifact or temporary-file location, reference existing authoritative artifacts instead of copying them, redact sensitive information, and suggest only directly relevant next skills. No new handoff workflow was added; only stale retired `finalizer` terminology in the durable reference was cleaned up.
 
 The review also reconfirmed the existing JHSTE adaptations for secret redaction in debugging evidence, intent-based merge/rebase conflict resolution, questionnaire ownership, dependency-aware decision rounds, and issue dependency modeling.
+
+The 0.18.0 maintenance pass compared upstream at `558baad36` on 2026-12-29, 101 commits after the previous baseline, for `handoff`, `to-tickets`, and `triage` only. JHSTE adopted the dated handoff and the instruction to recheck its claims (upstream #1554) and returned to a single-file handoff skill. It did not adopt the temporary-directory location, the suggested-skills section, or user-only invocation. Tracking issues for dated checks have no upstream counterpart.
 
 The related GitHub article was reviewed as contextual evidence for both early executable exploration and the maintenance risk of adding too many skills; no article text is copied:
 

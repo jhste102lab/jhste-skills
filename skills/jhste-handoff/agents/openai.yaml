@@ -1,7 +1,7 @@
 interface:
   display_name: "JHSTE Handoff"
-  short_description: "Create portable or durable executor-neutral handoffs"
-  default_prompt: "Use $jhste-handoff to create the smallest accurate portable or durable handoff with verified state, authoritative references, and one exact next action."
+  short_description: "Write or update one compact handoff document"
+  default_prompt: "Use $jhste-handoff to write a compact, dated handoff with verified state, decisions and limits, source links, and one exact first action."
 
 policy:
   allow_implicit_invocation: true
